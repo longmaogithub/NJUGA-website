@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node --test scripts/content.test.mjs && node scripts/build.mjs && node scripts/check.mjs"
+    "test": "node --test scripts/content.test.mjs scripts/images.test.mjs && node scripts/build.mjs && node scripts/check.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -19,6 +19,7 @@
   "packageManager": "pnpm@11.25.0",
   "devDependencies": {
     "ajv": "8.20.0",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "sharp": "0.35.6"
   }
 }

@@ -20,6 +20,17 @@ for(const file of files){
   if(hash&&name.endsWith('.html'))assert((await readFile(path.join(root,name),'utf8')).includes(`id="${hash}"`),`${file}: missing anchor ${target}`);
  }
  for(const m of html.matchAll(/<img\b[^>]*>/g))assert(/alt="[^"]+"/.test(m[0]),`${file}: image alt`);
+ for(const m of html.matchAll(/<img\b[^>]*srcset="([^"]+)"[^>]*>/g)) {
+  assert(/sizes="[^"]+"/.test(m[0]),`${file}: responsive image sizes`);
+  assert(/width="\d+"/.test(m[0])&&/height="\d+"/.test(m[0]),`${file}: image dimensions`);
+  let previous=0;
+  for(const candidate of m[1].split(', ')) {
+   const [url,descriptor]=candidate.split(' ');
+   assert(/^\d+w$/.test(descriptor)&&parseInt(descriptor)>previous,`${file}: ascending image widths`);
+   previous=parseInt(descriptor);
+   assert((await stat(path.join(root,decodeURIComponent(url)))).isFile(),`${file}: missing responsive image ${url}`);
+  }
+ }
  for(const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g))assert(/rel="noopener noreferrer"/.test(m[0]),`${file}: external link rel`);
 }
 const {activities,articles}=await loadContent(source);

@@ -56,3 +56,60 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     }
   });
 }
+
+// Optional motion: content is visible even when JS or browser APIs are absent.
+// Animate below-fold blocks once; never delay the hero or article text.
+(() => {
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const seen = new WeakSet();
+  const running = new Map();
+  let observer;
+  const targets = [...document.querySelectorAll('.section-heading, .activity-row, .story, .gallery-grid figure, .purpose-grid article, .about-overview, .contact-panel')];
+  const stop = () => {
+    observer?.disconnect();
+    for (const animation of running.values()) animation.cancel();
+    running.clear();
+  };
+  const start = () => {
+    stop();
+    if (preference.matches || navigator.connection?.saveData) return;
+    const sampled = new WeakSet();
+    observer = new IntersectionObserver(entries => {
+      let order = 0;
+      for (const entry of entries) {
+        const initial = !sampled.has(entry.target);
+        sampled.add(entry.target);
+        if (!entry.isIntersecting) continue;
+        const element = entry.target;
+        observer.unobserve(element);
+        if (seen.has(element)) continue;
+        seen.add(element);
+        if (initial) continue;
+        if (element.contains(document.activeElement)) continue;
+        const animation = element.animate([
+          {opacity: 0.12, transform: 'translateY(32px)'},
+          {opacity: 1, transform: 'translateY(0)'}
+        ], {duration: 680, delay: Math.min(order++, 2) * 65, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards'});
+        running.set(element, animation);
+        const clear = () => { if (running.get(element) === animation) running.delete(element); };
+        animation.onfinish = clear;
+        animation.oncancel = clear;
+      }
+    }, {threshold: 0.08});
+    // Let the browser report visibility; do not force a synchronous layout.
+    for (const element of targets) {
+      if (seen.has(element)) continue;
+      observer.observe(element);
+    }
+  };
+  document.addEventListener('focusin', event => {
+    for (const [element, animation] of running) if (element.contains(event.target)) animation.cancel();
+  });
+  preference.addEventListener('change', start);
+  addEventListener('pagehide', stop);
+  addEventListener('pageshow', event => { if (event.persisted) start(); });
+  addEventListener('beforeprint', stop);
+  addEventListener('afterprint', start);
+  start();
+})();

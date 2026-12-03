@@ -1,0 +1,80 @@
+{
+  "slug": "about",
+  "title": "关于地协",
+  "summary": "南京大学地理协会成立于 2025 年，以“地理无界 · 世界相连”为宗旨。",
+  "published": true,
+  "showInNav": true,
+  "navOrder": 10,
+  "showHeading": true,
+  "sections": [
+    {
+      "type": "text",
+      "title": "我们做什么",
+      "body": "我们用地理的视角观察城市与自然：从一条街道理解城市变迁，从一次实地考察认识土地，也把观察转化成文章和地图。"
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "title": "行走与考察",
+          "body": "组织城市漫步、野外考察，在街巷、遗址与自然景观中发现地理问题。"
+        },
+        {
+          "title": "阅读与交流",
+          "body": "开展阅读分享、学术讲座和地理科普，交流不同专业的观察。"
+        },
+        {
+          "title": "地图与写作",
+          "body": "制作校园与城市主题地图，撰写地方观察与原创推文，记录探索成果。"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "活动现场",
+      "columns": 3,
+      "items": [
+        {
+          "image": "/assets/images/zhongshan.webp",
+          "caption": "钟山 · 城市漫步"
+        },
+        {
+          "image": "/assets/images/market.webp",
+          "caption": "南大星光集市"
+        },
+        {
+          "image": "/assets/images/wuchaomen.webp",
+          "caption": "午朝门 · 行走南京"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "协会分工",
+      "columns": 3,
+      "items": [
+        {
+          "title": "活动部",
+          "body": "活动策划、路线设计与实地踩点，让每一次出发都有准备。"
+        },
+        {
+          "title": "宣传部",
+          "body": "推文、海报、摄影与新媒体，把我们看见的世界分享出去。"
+        },
+        {
+          "title": "学术部",
+          "body": "地理科普、学术讲座和 GIS 交流，让好奇心获得新的工具。"
+        },
+        {
+          "title": "联络部",
+          "body": "邀请嘉宾、联系伙伴，连接更多热爱地理的人。"
+        },
+        {
+          "title": "办公室",
+          "body": "物资、财务与后勤支持，为每一次活动提供保障。"
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {loadContent} from './content.mjs';
+import {hasArticleContent} from './sections.mjs';
+import {pageFile} from '../shared/sections.mjs';
 const source=fileURLToPath(new URL('../',import.meta.url));
 const root=path.join(source,'dist');
 const files=(await readdir(root)).filter(f=>f.endsWith('.html'));
@@ -33,10 +35,10 @@ for(const file of files){
  }
  for(const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g))assert(/rel="noopener noreferrer"/.test(m[0]),`${file}: external link rel`);
 }
-const {activities,articles}=await loadContent(source);
-const journal=await readFile(path.join(root,'journal.html'),'utf8');
-const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
-for(const a of articles)assert(journal.includes(escape(a.body?.trim()?`article-${a.slug}.html`:a.url)),`Missing article ${a.title}`);
+const {activities,articles,pages:managedPages}=await loadContent(source);
+for(const a of articles.filter(hasArticleContent))assert(files.includes(`article-${a.slug}.html`),`Missing article ${a.title}`);
+for(const a of activities)assert(files.includes(`activity-${a.slug}.html`),`Missing activity ${a.title}`);
+for(const p of managedPages)assert(files.includes(pageFile(p)),`Missing page ${p.title}`);
 assert.equal(new Set(activities.map(a=>a.slug)).size,activities.length,'Duplicate activity slugs');
 assert.equal((await readFile(path.join(root,'CNAME'),'utf8')).trim(),'www.njuga.cn');
 console.log(`PASS: ${files.length} HTML pages; local links, anchors, metadata, alt text, external links, ${articles.length} original articles, ${activities.length} activities; no Streamlit or AI runtime.`);

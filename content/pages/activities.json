@@ -1,0 +1,15 @@
+{
+  "slug": "activities",
+  "title": "协会活动",
+  "summary": "查看活动安排与往期记录，具体参与条件以各场活动通知为准。",
+  "published": true,
+  "showInNav": true,
+  "navOrder": 20,
+  "showHeading": true,
+  "sections": [
+    {
+      "type": "activities"
+    }
+  ],
+  "navLabel": "活动"
+}

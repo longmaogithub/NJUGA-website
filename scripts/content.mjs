@@ -3,6 +3,7 @@ import path from 'node:path';
 import {marked} from 'marked';
 import sanitizeHtml from 'sanitize-html';
 import {articleCategoryNames} from './categories.mjs';
+import {validateSections} from '../shared/sections.mjs';
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function imagePath(value) {
@@ -34,7 +35,10 @@ export function validateEntry(a, kind) {
   if (kind === 'articles') { text(a.author,'作者'); text(a.category,'分类'); }
   if (kind === 'activities' && !['报名中','进行中','已结束'].includes(a.status)) throw new Error('活动状态无效');
   if (kind === 'pages' && typeof a.showInNav !== 'boolean') throw new Error('导航开关无效');
-  text(a.body ?? '', '正文', kind === 'pages' || (kind === 'articles' && !a.url));
+  validateSections(a.sections);
+  if(a.bodyHtml!=null)text(a.bodyHtml,'秀米正文',false);
+  text(a.body ?? '', '正文', !a.bodyHtml?.trim() && !Array.isArray(a.sections) && (kind === 'pages' || (kind === 'articles' && !a.url)));
+  if(a.navOrder!=null&&!Number.isFinite(Number(a.navOrder)))throw Error('导航排序须为数字');
 }
 export function renderMarkdown(body='') {
   return sanitizeHtml(marked.parse(body), {
@@ -45,7 +49,7 @@ export function renderMarkdown(body='') {
       h1: 'h2',
       a(tag,attrs) {
         const href=attrs.href ?? '';
-        const safe=/^https:\/\//.test(href)||/^mailto:[^\s]+$/.test(href)||/^(?:#|(?:page|article|activity)-[a-z0-9-]+\.html(?:#|$))/.test(href);
+        const safe=/^https:\/\//.test(href)||/^mailto:[^\s]+$/.test(href)||/^(?:#[\w-]+|[a-z0-9-]+\.html(?:#[\w-]+)?)$/.test(href);
         return {tagName:'a',attribs:safe?{href,...(href.startsWith('https:')?{target:'_blank',rel:'noopener noreferrer'}:{})}:{}};
       },
       img(tag,attrs) {
@@ -74,9 +78,14 @@ export async function loadContent(root) {
   const categoryConfig=JSON.parse(await readFile(path.join(root,'content/article-categories.json'),'utf8'));
   result.articleCategories=articleCategoryNames(categoryConfig,result.articles);
   const s=result.settings;
-  for (const name of ['heroTitle','heroDescription','heroCaption','aboutIntro','aboutBody','wechat','xiaohongshuName']) text(s[name],name);
+  for (const name of ['wechat','xiaohongshuName']) text(s[name],name);
   if (!/^[0-9]{5,12}$/.test(s.qq)) throw new Error('QQ 群号无效');
   if (!/^https:\/\/www\.xiaohongshu\.com\/user\/profile\//.test(httpsUrl(s.xiaohongshuUrl,true))) throw new Error('小红书主页链接无效');
-  await stat(path.join(root,imagePath(s.heroCover)));
+  if(s.heroCover)await stat(path.join(root,imagePath(s.heroCover)));
+  for(const entry of [...result.pages,...result.activities,...result.articles])for(const block of entry.sections||[]){
+    for(const item of [block,...(block.items||[])]){
+      if(item.image)await stat(path.join(root,imagePath(item.image)));
+    }
+  }
   return result;
 }

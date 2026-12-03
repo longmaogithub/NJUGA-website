@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node --test scripts/content.test.mjs scripts/images.test.mjs && node scripts/build.mjs && node scripts/check.mjs"
+    "test": "node --test scripts/content.test.mjs scripts/images.test.mjs scripts/pages.test.mjs && node scripts/build.mjs && node scripts/check.mjs"
   },
   "engines": {
     "node": ">=22"

@@ -87,7 +87,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     const status = button.parentElement.querySelector('.copy-status');
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
-      status.textContent = '群号已复制，在 QQ 中搜索即可加群。';
+      status.textContent = '已复制';
     } catch {
       status.textContent = `请长按或选中群号 ${button.dataset.copy} 手动复制。`;
     }

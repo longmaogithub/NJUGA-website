@@ -1,14 +1,27 @@
 {
+  "title": "文章",
   "slug": "journal",
-  "title": "文章精选",
-  "summary": "地协的地方观察、地图故事与阅读分享。",
   "published": true,
   "showInNav": true,
+  "summary": "地方观察与地图故事",
+  "navLabel": "文章",
   "navOrder": 30,
+  "navStyle": "text",
+  "eyebrow": "",
   "showHeading": true,
+  "body": "",
+  "bodyHtml": "",
   "sections": [
     {
       "type": "articles",
+      "title": "",
+      "eyebrow": "",
+      "enabled": true,
+      "width": "standard",
+      "tone": "white",
+      "link": "",
+      "label": "",
+      "limit": null,
       "filterable": true
     }
   ]

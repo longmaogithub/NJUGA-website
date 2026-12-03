@@ -1,38 +1,52 @@
 {
-  "slug": "home",
   "title": "首页",
-  "summary": "我们通过城市漫步、野外考察、阅读分享和地图制作，探索南京与更远的地方。",
+  "slug": "home",
   "published": true,
   "showInNav": true,
+  "summary": "我们通过城市漫步、野外考察、阅读分享和地图制作，探索南京与更远的地方。",
+  "navLabel": "",
   "navOrder": 0,
+  "navStyle": "text",
+  "eyebrow": "",
   "showHeading": false,
+  "body": "",
+  "bodyHtml": "",
   "sections": [
     {
       "type": "hero",
       "title": "以地为书，\n一起读懂山河。",
-      "body": "我们通过城市漫步、野外考察、阅读分享和地图制作，探索南京与更远的地方。",
+      "eyebrow": "",
+      "enabled": true,
+      "width": "standard",
+      "tone": "white",
       "image": "/assets/images/zhongshan.webp",
+      "body": "我们通过城市漫步、野外考察、阅读分享和地图制作，探索南京与更远的地方。",
       "caption": "南京·钟山",
-      "eyebrow": "南京大学地理协会 · NJUGA",
       "link": "about.html",
-      "label": "认识地协"
+      "label": "关于我们"
     },
     {
       "type": "activities",
       "title": "最近活动",
       "eyebrow": "ACTIVITIES",
-      "limit": 2,
+      "enabled": true,
+      "width": "standard",
+      "tone": "white",
       "link": "activities.html",
-      "label": "全部活动"
+      "label": "全部活动",
+      "limit": 2
     },
     {
       "type": "articles",
       "title": "文章精选",
       "eyebrow": "FIELD JOURNAL",
-      "limit": 3,
+      "enabled": true,
+      "width": "standard",
+      "tone": "purple",
       "link": "journal.html",
       "label": "全部文章",
-      "tone": "purple"
+      "limit": 3,
+      "filterable": false
     }
   ]
 }

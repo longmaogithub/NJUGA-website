@@ -1,0 +1,17 @@
+{
+  "slug": "gallery",
+  "title": "活动图集",
+  "summary": "回看活动现场，收藏一起走过的风景。",
+  "published": true,
+  "showInNav": true,
+  "navOrder": 40,
+  "showHeading": true,
+  "sections": [
+    {
+      "type": "gallery",
+      "columns": 3,
+      "items": []
+    }
+  ],
+  "navLabel": "图集"
+}

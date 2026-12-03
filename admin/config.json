@@ -106,7 +106,1194 @@
           "label": "正文",
           "widget": "markdown",
           "required": false,
-          "hint": "可直接排版、插入图片；站内文章需填写正文。"
+          "hint": "显示在「正文」模块中。"
+        },
+        {
+          "name": "bodyHtml",
+          "label": "秀米正文",
+          "widget": "xiumi_html",
+          "required": false,
+          "hint": "粘贴秀米排版后优先显示此正文；清空后恢复原正文。"
+        },
+        {
+          "name": "showHeading",
+          "label": "显示标题与日期",
+          "widget": "boolean",
+          "default": true,
+          "required": false
+        },
+        {
+          "name": "showCover",
+          "label": "显示封面",
+          "widget": "boolean",
+          "default": true,
+          "required": false
+        },
+        {
+          "name": "pageWidth",
+          "label": "页面宽度",
+          "widget": "select",
+          "options": [
+            {
+              "label": "常规",
+              "value": "standard"
+            },
+            {
+              "label": "宽版",
+              "value": "wide"
+            }
+          ],
+          "default": "standard",
+          "required": false
+        },
+        {
+          "name": "sections",
+          "label": "页面布局",
+          "widget": "list",
+          "required": false,
+          "types": [
+            {
+              "name": "hero",
+              "label": "封面大图",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "image",
+                  "label": "图片",
+                  "widget": "image",
+                  "required": false,
+                  "choose_url": false,
+                  "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                },
+                {
+                  "name": "body",
+                  "label": "图文内容",
+                  "widget": "markdown",
+                  "required": false
+                },
+                {
+                  "name": "caption",
+                  "label": "图片说明",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "label": "文字内容",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "body",
+                  "label": "图文内容",
+                  "widget": "markdown",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "rich",
+              "label": "秀米排版",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "html",
+                  "label": "粘贴排版",
+                  "widget": "xiumi_html",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "label": "单张图片",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "image",
+                  "label": "图片",
+                  "widget": "image",
+                  "required": false,
+                  "choose_url": false,
+                  "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                },
+                {
+                  "name": "caption",
+                  "label": "图片说明",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "text_image",
+              "label": "左右图文",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "image",
+                  "label": "图片",
+                  "widget": "image",
+                  "required": false,
+                  "choose_url": false,
+                  "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                },
+                {
+                  "name": "body",
+                  "label": "图文内容",
+                  "widget": "markdown",
+                  "required": false
+                },
+                {
+                  "name": "caption",
+                  "label": "图片说明",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "position",
+                  "label": "图片位置",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "左侧",
+                      "value": "left"
+                    },
+                    {
+                      "label": "右侧",
+                      "value": "right"
+                    }
+                  ],
+                  "default": "left",
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "cards",
+              "label": "多列卡片",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "columns",
+                  "label": "列数",
+                  "widget": "select",
+                  "options": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "default": 3,
+                  "required": false
+                },
+                {
+                  "name": "items",
+                  "label": "卡片",
+                  "widget": "list",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "title",
+                      "label": "标题",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "body",
+                      "label": "图文内容",
+                      "widget": "markdown",
+                      "required": false
+                    },
+                    {
+                      "name": "image",
+                      "label": "图片",
+                      "widget": "image",
+                      "required": false,
+                      "choose_url": false,
+                      "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                    },
+                    {
+                      "name": "caption",
+                      "label": "图片说明",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "link",
+                      "label": "链接",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                    },
+                    {
+                      "name": "label",
+                      "label": "链接文字",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "summary": "{{fields.title}}"
+                }
+              ]
+            },
+            {
+              "name": "gallery",
+              "label": "图集",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "columns",
+                  "label": "列数",
+                  "widget": "select",
+                  "options": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "default": 3,
+                  "required": false
+                },
+                {
+                  "name": "items",
+                  "label": "照片或图集入口",
+                  "widget": "list",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "image",
+                      "label": "图片",
+                      "widget": "image",
+                      "required": false,
+                      "choose_url": false,
+                      "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                    },
+                    {
+                      "name": "caption",
+                      "label": "图片说明",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "title",
+                      "label": "图集名称",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "link",
+                      "label": "链接",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                    },
+                    {
+                      "name": "label",
+                      "label": "链接文字",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "summary": "{{fields.caption}}",
+                  "hint": "此处是公开展示图片；受密码保护的高清图集请填写独立图集服务链接。"
+                }
+              ]
+            },
+            {
+              "name": "links",
+              "label": "链接组",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "items",
+                  "label": "链接",
+                  "widget": "list",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "link",
+                      "label": "链接",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                    },
+                    {
+                      "name": "label",
+                      "label": "链接文字",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "summary": "{{fields.label}}"
+                }
+              ]
+            },
+            {
+              "name": "articles",
+              "label": "文章列表",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "limit",
+                  "label": "最多显示数量",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 200,
+                  "required": false
+                },
+                {
+                  "name": "filterable",
+                  "label": "显示栏目筛选",
+                  "widget": "boolean",
+                  "default": false,
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "activities",
+              "label": "活动列表",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "limit",
+                  "label": "最多显示数量",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 200,
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "body",
+              "label": "正文",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ],
+              "hint": "显示本页正文；填写秀米正文时优先使用秀米排版。"
+            },
+            {
+              "name": "contacts",
+              "label": "联系方式",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "spacer",
+              "label": "留白",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ]
+            }
+          ],
+          "summary": "{{fields.title}}",
+          "hint": "拖动模块调整顺序；隐藏模块会保留内容。",
+          "default": [
+            {
+              "type": "body"
+            }
+          ],
+          "label_singular": "模块",
+          "max": 80
         }
       ],
       "description": "填写正文可发布站内文章；只有原文链接时跳转公众号等外部网站。"
@@ -191,7 +1378,14 @@
           "label": "正文",
           "widget": "markdown",
           "required": false,
-          "hint": "填写景区介绍等正文，网页不会为这部分额外添加副标题。行程、注意事项和署名请填入下方独立模块。"
+          "hint": "显示在「正文」模块中。"
+        },
+        {
+          "name": "bodyHtml",
+          "label": "秀米正文",
+          "widget": "xiumi_html",
+          "required": false,
+          "hint": "粘贴秀米排版后优先显示此正文；清空后恢复原正文。"
         },
         {
           "name": "itinerary",
@@ -279,13 +1473,1394 @@
               "hint": "多人用空格或顿号分隔。"
             }
           ]
+        },
+        {
+          "name": "showHeading",
+          "label": "显示标题与日期",
+          "widget": "boolean",
+          "default": true,
+          "required": false
+        },
+        {
+          "name": "showCover",
+          "label": "显示封面",
+          "widget": "boolean",
+          "default": true,
+          "required": false
+        },
+        {
+          "name": "pageWidth",
+          "label": "页面宽度",
+          "widget": "select",
+          "options": [
+            {
+              "label": "常规",
+              "value": "standard"
+            },
+            {
+              "label": "宽版",
+              "value": "wide"
+            }
+          ],
+          "default": "standard",
+          "required": false
+        },
+        {
+          "name": "sections",
+          "label": "页面布局",
+          "widget": "list",
+          "required": false,
+          "types": [
+            {
+              "name": "hero",
+              "label": "封面大图",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "image",
+                  "label": "图片",
+                  "widget": "image",
+                  "required": false,
+                  "choose_url": false,
+                  "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                },
+                {
+                  "name": "body",
+                  "label": "图文内容",
+                  "widget": "markdown",
+                  "required": false
+                },
+                {
+                  "name": "caption",
+                  "label": "图片说明",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "label": "文字内容",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "body",
+                  "label": "图文内容",
+                  "widget": "markdown",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "rich",
+              "label": "秀米排版",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "html",
+                  "label": "粘贴排版",
+                  "widget": "xiumi_html",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "label": "单张图片",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "image",
+                  "label": "图片",
+                  "widget": "image",
+                  "required": false,
+                  "choose_url": false,
+                  "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                },
+                {
+                  "name": "caption",
+                  "label": "图片说明",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "text_image",
+              "label": "左右图文",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "image",
+                  "label": "图片",
+                  "widget": "image",
+                  "required": false,
+                  "choose_url": false,
+                  "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                },
+                {
+                  "name": "body",
+                  "label": "图文内容",
+                  "widget": "markdown",
+                  "required": false
+                },
+                {
+                  "name": "caption",
+                  "label": "图片说明",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "position",
+                  "label": "图片位置",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "左侧",
+                      "value": "left"
+                    },
+                    {
+                      "label": "右侧",
+                      "value": "right"
+                    }
+                  ],
+                  "default": "left",
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "cards",
+              "label": "多列卡片",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "columns",
+                  "label": "列数",
+                  "widget": "select",
+                  "options": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "default": 3,
+                  "required": false
+                },
+                {
+                  "name": "items",
+                  "label": "卡片",
+                  "widget": "list",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "title",
+                      "label": "标题",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "body",
+                      "label": "图文内容",
+                      "widget": "markdown",
+                      "required": false
+                    },
+                    {
+                      "name": "image",
+                      "label": "图片",
+                      "widget": "image",
+                      "required": false,
+                      "choose_url": false,
+                      "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                    },
+                    {
+                      "name": "caption",
+                      "label": "图片说明",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "link",
+                      "label": "链接",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                    },
+                    {
+                      "name": "label",
+                      "label": "链接文字",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "summary": "{{fields.title}}"
+                }
+              ]
+            },
+            {
+              "name": "gallery",
+              "label": "图集",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "columns",
+                  "label": "列数",
+                  "widget": "select",
+                  "options": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "default": 3,
+                  "required": false
+                },
+                {
+                  "name": "items",
+                  "label": "照片或图集入口",
+                  "widget": "list",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "image",
+                      "label": "图片",
+                      "widget": "image",
+                      "required": false,
+                      "choose_url": false,
+                      "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                    },
+                    {
+                      "name": "caption",
+                      "label": "图片说明",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "title",
+                      "label": "图集名称",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "link",
+                      "label": "链接",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                    },
+                    {
+                      "name": "label",
+                      "label": "链接文字",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "summary": "{{fields.caption}}",
+                  "hint": "此处是公开展示图片；受密码保护的高清图集请填写独立图集服务链接。"
+                }
+              ]
+            },
+            {
+              "name": "links",
+              "label": "链接组",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "items",
+                  "label": "链接",
+                  "widget": "list",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "link",
+                      "label": "链接",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                    },
+                    {
+                      "name": "label",
+                      "label": "链接文字",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "summary": "{{fields.label}}"
+                }
+              ]
+            },
+            {
+              "name": "articles",
+              "label": "文章列表",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "limit",
+                  "label": "最多显示数量",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 200,
+                  "required": false
+                },
+                {
+                  "name": "filterable",
+                  "label": "显示栏目筛选",
+                  "widget": "boolean",
+                  "default": false,
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "activities",
+              "label": "活动列表",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "limit",
+                  "label": "最多显示数量",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 200,
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "body",
+              "label": "正文",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ],
+              "hint": "显示本页正文；填写秀米正文时优先使用秀米排版。"
+            },
+            {
+              "name": "itinerary",
+              "label": "行程安排",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "precautions",
+              "label": "注意事项",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "organizers",
+              "label": "组织人员",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "contacts",
+              "label": "联系方式",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "spacer",
+              "label": "留白",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ]
+            }
+          ],
+          "summary": "{{fields.title}}",
+          "hint": "拖动模块调整顺序；隐藏模块会保留内容。",
+          "default": [
+            {
+              "type": "body"
+            },
+            {
+              "type": "itinerary"
+            },
+            {
+              "type": "precautions"
+            },
+            {
+              "type": "organizers"
+            }
+          ],
+          "label_singular": "模块",
+          "max": 80
         }
       ],
       "description": "正文、行程安排、注意事项和组织人员均可留空；空模块与空字段不会出现在官网。"
     },
     {
       "name": "pages",
-      "label": "独立页面",
+      "label": "页面与布局",
       "folder": "content/pages",
       "create": true,
       "delete": true,
@@ -322,7 +2897,7 @@
           "label": "加入顶部导航",
           "widget": "boolean",
           "default": false,
-          "hint": "仅重要专题开启，建议导航额外页面不超过两个。"
+          "hint": "开启后显示在网站导航中。"
         },
         {
           "name": "summary",
@@ -330,14 +2905,1214 @@
           "widget": "text"
         },
         {
+          "name": "navLabel",
+          "label": "导航名称",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "navOrder",
+          "label": "导航排序",
+          "widget": "number",
+          "value_type": "int",
+          "default": 50,
+          "required": false
+        },
+        {
+          "name": "navStyle",
+          "label": "导航样式",
+          "widget": "select",
+          "options": [
+            {
+              "label": "文字",
+              "value": "text"
+            },
+            {
+              "label": "按钮",
+              "value": "button"
+            }
+          ],
+          "default": "text",
+          "required": false
+        },
+        {
+          "name": "eyebrow",
+          "label": "小标题",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "showHeading",
+          "label": "显示页面标题区",
+          "widget": "boolean",
+          "default": true,
+          "required": false
+        },
+        {
           "name": "body",
           "label": "正文",
           "widget": "markdown",
-          "required": true,
-          "hint": "可直接排版、插入图片；站内文章需填写正文。"
+          "required": false,
+          "hint": "显示在「正文」模块中。"
+        },
+        {
+          "name": "bodyHtml",
+          "label": "秀米正文",
+          "widget": "xiumi_html",
+          "required": false,
+          "hint": "粘贴秀米排版后优先显示此正文；清空后恢复原正文。"
+        },
+        {
+          "name": "sections",
+          "label": "页面布局",
+          "widget": "list",
+          "required": false,
+          "types": [
+            {
+              "name": "hero",
+              "label": "封面大图",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "image",
+                  "label": "图片",
+                  "widget": "image",
+                  "required": false,
+                  "choose_url": false,
+                  "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                },
+                {
+                  "name": "body",
+                  "label": "图文内容",
+                  "widget": "markdown",
+                  "required": false
+                },
+                {
+                  "name": "caption",
+                  "label": "图片说明",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "label": "文字内容",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "body",
+                  "label": "图文内容",
+                  "widget": "markdown",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "rich",
+              "label": "秀米排版",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "html",
+                  "label": "粘贴排版",
+                  "widget": "xiumi_html",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "label": "单张图片",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "image",
+                  "label": "图片",
+                  "widget": "image",
+                  "required": false,
+                  "choose_url": false,
+                  "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                },
+                {
+                  "name": "caption",
+                  "label": "图片说明",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "text_image",
+              "label": "左右图文",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "image",
+                  "label": "图片",
+                  "widget": "image",
+                  "required": false,
+                  "choose_url": false,
+                  "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                },
+                {
+                  "name": "body",
+                  "label": "图文内容",
+                  "widget": "markdown",
+                  "required": false
+                },
+                {
+                  "name": "caption",
+                  "label": "图片说明",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "position",
+                  "label": "图片位置",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "左侧",
+                      "value": "left"
+                    },
+                    {
+                      "label": "右侧",
+                      "value": "right"
+                    }
+                  ],
+                  "default": "left",
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "cards",
+              "label": "多列卡片",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "columns",
+                  "label": "列数",
+                  "widget": "select",
+                  "options": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "default": 3,
+                  "required": false
+                },
+                {
+                  "name": "items",
+                  "label": "卡片",
+                  "widget": "list",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "title",
+                      "label": "标题",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "body",
+                      "label": "图文内容",
+                      "widget": "markdown",
+                      "required": false
+                    },
+                    {
+                      "name": "image",
+                      "label": "图片",
+                      "widget": "image",
+                      "required": false,
+                      "choose_url": false,
+                      "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                    },
+                    {
+                      "name": "caption",
+                      "label": "图片说明",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "link",
+                      "label": "链接",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                    },
+                    {
+                      "name": "label",
+                      "label": "链接文字",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "summary": "{{fields.title}}"
+                }
+              ]
+            },
+            {
+              "name": "gallery",
+              "label": "图集",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "columns",
+                  "label": "列数",
+                  "widget": "select",
+                  "options": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "default": 3,
+                  "required": false
+                },
+                {
+                  "name": "items",
+                  "label": "照片或图集入口",
+                  "widget": "list",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "image",
+                      "label": "图片",
+                      "widget": "image",
+                      "required": false,
+                      "choose_url": false,
+                      "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
+                    },
+                    {
+                      "name": "caption",
+                      "label": "图片说明",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "title",
+                      "label": "图集名称",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "name": "link",
+                      "label": "链接",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                    },
+                    {
+                      "name": "label",
+                      "label": "链接文字",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "summary": "{{fields.caption}}",
+                  "hint": "此处是公开展示图片；受密码保护的高清图集请填写独立图集服务链接。"
+                }
+              ]
+            },
+            {
+              "name": "links",
+              "label": "链接组",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "items",
+                  "label": "链接",
+                  "widget": "list",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "link",
+                      "label": "链接",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                    },
+                    {
+                      "name": "label",
+                      "label": "链接文字",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "summary": "{{fields.label}}"
+                }
+              ]
+            },
+            {
+              "name": "articles",
+              "label": "文章列表",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "limit",
+                  "label": "最多显示数量",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 200,
+                  "required": false
+                },
+                {
+                  "name": "filterable",
+                  "label": "显示栏目筛选",
+                  "widget": "boolean",
+                  "default": false,
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "activities",
+              "label": "活动列表",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                },
+                {
+                  "name": "limit",
+                  "label": "最多显示数量",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 200,
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "链接",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写 https:// 外链或站内文件名，如 activities.html。"
+                },
+                {
+                  "name": "label",
+                  "label": "链接文字",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "body",
+              "label": "正文",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ],
+              "hint": "显示本页正文；填写秀米正文时优先使用秀米排版。"
+            },
+            {
+              "name": "contacts",
+              "label": "联系方式",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "spacer",
+              "label": "留白",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "模块标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "eyebrow",
+                  "label": "英文小标题",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "enabled",
+                  "label": "显示此模块",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "内容宽度",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "常规",
+                      "value": "standard"
+                    },
+                    {
+                      "label": "窄栏阅读",
+                      "value": "narrow"
+                    },
+                    {
+                      "label": "宽版",
+                      "value": "wide"
+                    }
+                  ],
+                  "default": "standard",
+                  "required": false
+                },
+                {
+                  "name": "tone",
+                  "label": "背景",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "白底",
+                      "value": "white"
+                    },
+                    {
+                      "label": "淡紫",
+                      "value": "purple"
+                    }
+                  ],
+                  "default": "white",
+                  "required": false
+                }
+              ]
+            }
+          ],
+          "summary": "{{fields.title}}",
+          "hint": "拖动模块调整顺序；隐藏模块会保留内容。",
+          "default": [
+            {
+              "type": "body"
+            }
+          ],
+          "label_singular": "模块",
+          "max": 80
         }
       ],
-      "description": "建立专题介绍等图文页面，网址为 page-网址标识.html。"
+      "description": "管理网站页面、导航和布局。"
     },
     {
       "name": "settings",
@@ -345,41 +4120,9 @@
       "files": [
         {
           "name": "website",
-          "label": "首页与联系方式",
+          "label": "联系方式",
           "file": "content/settings.json",
           "fields": [
-            {
-              "name": "heroTitle",
-              "label": "首页主标题",
-              "widget": "text"
-            },
-            {
-              "name": "heroDescription",
-              "label": "首页简介",
-              "widget": "text"
-            },
-            {
-              "name": "heroCover",
-              "label": "首页大图",
-              "widget": "image",
-              "choose_url": false,
-              "accept": ".png,.jpg,.jpeg,.webp,.gif,.avif"
-            },
-            {
-              "name": "heroCaption",
-              "label": "大图说明",
-              "widget": "string"
-            },
-            {
-              "name": "aboutIntro",
-              "label": "协会介绍",
-              "widget": "text"
-            },
-            {
-              "name": "aboutBody",
-              "label": "我们做什么",
-              "widget": "text"
-            },
             {
               "name": "qq",
               "label": "活动 QQ 群",

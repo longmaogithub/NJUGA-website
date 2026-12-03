@@ -1,0 +1,15 @@
+{
+  "slug": "journal",
+  "title": "文章精选",
+  "summary": "地协的地方观察、地图故事与阅读分享。",
+  "published": true,
+  "showInNav": true,
+  "navOrder": 30,
+  "showHeading": true,
+  "sections": [
+    {
+      "type": "articles",
+      "filterable": true
+    }
+  ]
+}

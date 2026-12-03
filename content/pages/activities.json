@@ -1,15 +1,27 @@
 {
+  "title": "活动",
   "slug": "activities",
-  "title": "协会活动",
-  "summary": "查看活动安排与往期记录，具体参与条件以各场活动通知为准。",
   "published": true,
   "showInNav": true,
+  "summary": "活动安排与往期记录",
+  "navLabel": "活动",
   "navOrder": 20,
+  "navStyle": "text",
+  "eyebrow": "",
   "showHeading": true,
+  "body": "",
+  "bodyHtml": "",
   "sections": [
     {
-      "type": "activities"
+      "type": "activities",
+      "title": "",
+      "eyebrow": "",
+      "enabled": true,
+      "width": "standard",
+      "tone": "white",
+      "link": "",
+      "label": "",
+      "limit": null
     }
-  ],
-  "navLabel": "活动"
+  ]
 }

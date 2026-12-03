@@ -1,78 +1,141 @@
 {
+  "title": "关于我们",
   "slug": "about",
-  "title": "关于地协",
-  "summary": "南京大学地理协会成立于 2025 年，以“地理无界 · 世界相连”为宗旨。",
   "published": true,
   "showInNav": true,
+  "summary": "南京大学地理协会成立于 2025 年，以“地理无界 · 世界相连”为宗旨。",
+  "navLabel": "关于我们",
   "navOrder": 10,
+  "navStyle": "text",
+  "eyebrow": "",
   "showHeading": true,
+  "body": "",
+  "bodyHtml": "",
   "sections": [
     {
       "type": "text",
       "title": "我们做什么",
+      "eyebrow": "",
+      "enabled": true,
+      "width": "standard",
+      "tone": "white",
       "body": "我们用地理的视角观察城市与自然：从一条街道理解城市变迁，从一次实地考察认识土地，也把观察转化成文章和地图。"
     },
     {
       "type": "cards",
+      "title": "",
+      "eyebrow": "",
+      "enabled": true,
+      "width": "standard",
+      "tone": "white",
       "columns": 3,
       "items": [
         {
           "title": "行走与考察",
-          "body": "组织城市漫步、野外考察，在街巷、遗址与自然景观中发现地理问题。"
+          "body": "组织城市漫步、野外考察，在街巷、遗址与自然景观中发现地理问题。",
+          "image": "",
+          "caption": "",
+          "link": "",
+          "label": ""
         },
         {
           "title": "阅读与交流",
-          "body": "开展阅读分享、学术讲座和地理科普，交流不同专业的观察。"
+          "body": "开展阅读分享、学术讲座和地理科普，交流不同专业的观察。",
+          "image": "",
+          "caption": "",
+          "link": "",
+          "label": ""
         },
         {
           "title": "地图与写作",
-          "body": "制作校园与城市主题地图，撰写地方观察与原创推文，记录探索成果。"
+          "body": "制作校园与城市主题地图，撰写地方观察与原创推文，记录探索成果。",
+          "image": "",
+          "caption": "",
+          "link": "",
+          "label": ""
         }
       ]
     },
     {
       "type": "gallery",
       "title": "活动现场",
+      "eyebrow": "",
+      "enabled": true,
+      "width": "standard",
+      "tone": "white",
       "columns": 3,
       "items": [
         {
+          "title": "",
           "image": "/assets/images/zhongshan.webp",
-          "caption": "钟山 · 城市漫步"
+          "caption": "钟山 · 城市漫步",
+          "link": "",
+          "label": ""
         },
         {
+          "title": "",
           "image": "/assets/images/market.webp",
-          "caption": "南大星光集市"
+          "caption": "南大星光集市",
+          "link": "",
+          "label": ""
         },
         {
+          "title": "",
           "image": "/assets/images/wuchaomen.webp",
-          "caption": "午朝门 · 行走南京"
+          "caption": "午朝门 · 行走南京",
+          "link": "",
+          "label": ""
         }
       ]
     },
     {
       "type": "cards",
       "title": "协会分工",
+      "eyebrow": "",
+      "enabled": true,
+      "width": "standard",
+      "tone": "white",
       "columns": 3,
       "items": [
         {
           "title": "活动部",
-          "body": "活动策划、路线设计与实地踩点，让每一次出发都有准备。"
+          "body": "活动策划、路线设计与实地踩点，让每一次出发都有准备。",
+          "image": "",
+          "caption": "",
+          "link": "",
+          "label": ""
         },
         {
           "title": "宣传部",
-          "body": "推文、海报、摄影与新媒体，把我们看见的世界分享出去。"
+          "body": "推文、海报、摄影与新媒体，把我们看见的世界分享出去。",
+          "image": "",
+          "caption": "",
+          "link": "",
+          "label": ""
         },
         {
           "title": "学术部",
-          "body": "地理科普、学术讲座和 GIS 交流，让好奇心获得新的工具。"
+          "body": "地理科普、学术讲座和 GIS 交流，让好奇心获得新的工具。",
+          "image": "",
+          "caption": "",
+          "link": "",
+          "label": ""
         },
         {
           "title": "联络部",
-          "body": "邀请嘉宾、联系伙伴，连接更多热爱地理的人。"
+          "body": "邀请嘉宾、联系伙伴，连接更多热爱地理的人。",
+          "image": "",
+          "caption": "",
+          "link": "",
+          "label": ""
         },
         {
           "title": "办公室",
-          "body": "物资、财务与后勤支持，为每一次活动提供保障。"
+          "body": "物资、财务与后勤支持，为每一次活动提供保障。",
+          "image": "",
+          "caption": "",
+          "link": "",
+          "label": ""
         }
       ]
     }

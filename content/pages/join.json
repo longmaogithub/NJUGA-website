@@ -1,23 +1,24 @@
 {
-  "slug": "join",
   "title": "加入我们",
-  "summary": "不限专业和年级，欢迎对地理感兴趣的南大同学。",
+  "slug": "join",
   "published": true,
   "showInNav": true,
+  "summary": "欢迎对地理感兴趣的同学们",
+  "navLabel": "加入我们",
   "navOrder": 90,
+  "navStyle": "button",
+  "eyebrow": "",
   "showHeading": true,
+  "body": "",
+  "bodyHtml": "",
   "sections": [
     {
       "type": "contacts",
-      "title": "联系与关注",
-      "width": "narrow"
-    },
-    {
-      "type": "text",
-      "title": "参与活动与协会工作",
-      "body": "在 QQ 中搜索群号加入活动群，按活动通知报名。具体活动的参与范围和名额见活动通知。\n\n想参与协会部门工作，可关注招新通知或在群内咨询。",
-      "width": "narrow"
+      "title": "",
+      "eyebrow": "",
+      "enabled": true,
+      "width": "narrow",
+      "tone": "white"
     }
-  ],
-  "navStyle": "button"
+  ]
 }
